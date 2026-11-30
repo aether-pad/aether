@@ -1,0 +1,85 @@
+/* Chat: the agent writes like a calm scribe; the owner's lines sit on the right in azure. Scoped .cht- */
+.cht { height: 100%; background: var(--bg); }
+.cht-side { width: 220px; flex: none; background: var(--panel2); border-right: 1px solid var(--line2); }
+.cht-side-t { font: 600 12px/1 var(--f-display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
+.cht-side-t::first-letter { color: var(--rubric); }
+.cht-main { background: var(--panel); }
+.cht-sess { margin: 2px 6px; padding: 8px 10px 7px; border-radius: 8px; cursor: pointer; position: relative; transition: background-color var(--ae-dur-1) var(--ease); }
+.cht-sess:hover { background: var(--raise2); }
+.cht-sess.on { background: var(--panel); box-shadow: var(--ae-shadow-1), inset 2px 0 0 var(--gold); }
+.cht-sess-t { font: 500 12.5px/1.3 var(--f-ui); color: var(--text2); }
+.cht-sess.on .cht-sess-t { color: var(--text); }
+.cht-sess-m { margin-top: 3px; font-size: 10.5px; color: var(--mute); gap: 6px; }
+.cht-sess-m .num { font-size: 10px; }
+.cht-x { border: 0; background: none; color: var(--mute); padding: 2px; border-radius: 4px; opacity: 0; display: grid; place-items: center; transition: opacity 160ms var(--ease); }
+.cht-sess:hover .cht-x, .cht-x:focus-visible { opacity: 1; }
+.cht-x:hover { color: var(--neg); background: var(--neg-a); }
+.cht-title { font: 600 13px/1.2 var(--f-display); color: var(--text); letter-spacing: 0.08em; text-transform: uppercase; }
+.cht-title::first-letter { color: var(--rubric); }
+.cht-log { padding: 12px 0 16px; }
+
+/* messages: the owner on the right in azure, the agent on the left in the reading serif */
+.cht-msg { padding: 8px 18px; display: flex; flex-direction: column; gap: 6px; }
+.cht-msg.you { align-items: flex-end; }
+.cht-meta { display: flex; align-items: center; gap: 8px; }
+.cht-meta .num { font-size: 10.5px; }
+.cht-who { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1 var(--f-display); letter-spacing: 0.14em; text-transform: uppercase; }
+.cht-who.agent { height: 22px; padding: 0 9px 0 8px; border-radius: 11px; background: var(--agent-a); border: 1px solid var(--agent-b); color: var(--gold-ink); }
+.cht-who.agent .star { color: var(--gold); }
+.cht-who.you { font: 700 12px/1 var(--f-ui); letter-spacing: 0; text-transform: none; }
+.cht-who.you { color: var(--you); }
+.cht-via { font: 600 10.5px var(--f-ui); color: var(--dim); }
+.cht-body { min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 8px; }
+.cht-msg.agent .cht-body { padding: 2px 0 2px 2px; }
+.cht-msg.you .cht-body { background: var(--you-a); border: 1px solid var(--you-b); border-radius: 12px 12px 4px 12px; padding: 9px 12px; max-width: 620px; }
+.cht-plain { font: 400 13.5px/1.55 var(--f-ui); color: var(--text); white-space: pre-wrap; word-break: break-word; }
+.cht-body .md { font: 400 16px/1.55 var(--f-serif); color: var(--text); }
+.cht-body .md code, .cht-body .md pre { font-size: 12px; }
+.cht-msg.agent .cht-body .md > p:first-child::first-letter { color: var(--rubric); }
+.cht-body .md p:last-child, .cht-body .md ul:last-child { margin-bottom: 0; }
+.cht-live { display: inline-flex; align-items: center; gap: 5px; font: 600 11px/1 var(--f-ui); color: var(--gold-ink); }
+.cht-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: cht-pulse 1.2s ease-in-out infinite; }
+.cht-caret { display: inline-block; width: 2px; height: 16px; background: var(--gold); vertical-align: -2px; border-radius: 1px; animation: cht-pulse 0.9s steps(2, start) infinite; }
+@keyframes cht-pulse { 50% { opacity: 0.25; } }
+
+/* tool calls */
+.cht-tools { display: flex; flex-direction: column; gap: 4px; }
+.cht-tool { border-radius: 8px; background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line2); }
+.cht-tool.running { box-shadow: inset 0 0 0 1px var(--agent-b); }
+.cht-tool.error { box-shadow: inset 0 0 0 1px var(--neg-b); }
+.cht-tool-h { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; cursor: pointer; font-size: 11px; border-radius: 8px; }
+.cht-tool-h:hover { background: var(--raise); }
+.cht-tool-h .num { font-size: 10.5px; }
+.cht-tname { color: var(--text); font-size: 11.5px; flex: none; }
+.cht-st { width: 16px; height: 16px; display: grid; place-items: center; flex: none; border-radius: 4px; }
+.cht-st.ok { color: var(--pos); }
+.cht-st.error { color: var(--neg); }
+.cht-st.running i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--gold); border-right-color: transparent; animation: cht-spin 0.8s linear infinite; }
+@keyframes cht-spin { to { transform: rotate(360deg); } }
+.cht-chev { color: var(--mute); transition: transform 160ms var(--ease); flex: none; }
+.cht-chev.open { transform: rotate(90deg); }
+.cht-tool-b { padding: 6px 10px 10px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.cht-tool-b pre { margin: 0; padding: 8px 10px; background: var(--panel); border-radius: 6px; font: 400 11px/1.45 var(--f-num); color: var(--text2); white-space: pre-wrap; word-break: break-all; max-height: 180px; overflow: auto; user-select: text; }
+.cht-tool-o { padding: 0 10px 6px 34px; font-size: 10.5px; color: var(--dim); }
+.cht-think { padding: 0; }
+.cht-think-h { display: flex; align-items: center; gap: 6px; border: 0; background: none; padding: 2px 0; width: 100%; text-align: left; cursor: pointer; min-width: 0; font-size: 12px; color: var(--dim); }
+.cht-think-h > .grow { min-width: 0; }
+.cht-think-h:hover .cap { color: var(--text2); }
+.cht-think-b { font-size: 12.5px; line-height: 1.55; color: var(--dim); white-space: pre-wrap; padding: 4px 0 6px 16px; user-select: text; }
+.cht-appr { display: flex; flex-direction: column; gap: 6px; }
+
+/* empty conversation */
+.cht-hello { max-width: 560px; margin: 40px auto 0; padding: 0 20px; display: flex; flex-direction: column; gap: 10px; }
+.cht-hello-t { font: 600 26px/1.15 var(--f-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+.cht-hello-t::first-letter { color: var(--rubric); }
+.cht-hello p { margin: 0; font: italic 400 17px/1.5 var(--f-serif); color: var(--text2); }
+.cht-sugg { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 6px; }
+.cht-sugg .ab-fac { justify-content: space-between; gap: 12px; font-weight: 600; }
+
+.cht-pinned > * { max-width: 900px; }
+.cht-pinned { padding: 10px 12px; border-top: 1px solid var(--cau-b); background: var(--panel2); display: flex; flex-direction: column; gap: 6px; max-height: 45%; overflow: auto; flex: none; }
+.cht-err { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-top: 1px solid var(--line); font-size: 12px; flex: none; }
+.cht-comp { display: flex; gap: 8px; padding: 10px 12px; border-top: 3px double var(--line2); background: var(--panel2); flex: none; align-items: flex-end; }
+.cht-comp textarea { flex: 1; font-size: 13.5px; min-height: 44px; max-height: 140px; border-radius: 8px; }
+.cht-send { height: 44px; padding: 0 16px; }
+@media (prefers-reduced-motion: reduce) { .cht-live i, .cht-caret, .cht-st.running i { animation: none; } }

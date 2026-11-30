@@ -1,0 +1,13 @@
+/* Files — scoped .fl- (shared pieces in systems.css) */
+.fl { background: var(--panel); }
+.fl-crumbs { display: flex; align-items: center; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--line); flex: none; min-width: 0; overflow: hidden; }
+.fl-up { width: 24px; padding: 0; margin-right: 4px; }
+.fl-crumb { height: 24px; border: 0; border-radius: 6px; background: transparent; color: var(--text2); font: 600 12.5px/1 var(--f-ui); padding: 0 8px; cursor: pointer; white-space: nowrap; transition: background-color 160ms var(--ease); }
+.fl-crumb:hover { background: var(--raise); color: var(--text); }
+.fl-crumb.on { background: var(--panel); color: var(--text); font-weight: 700; box-shadow: var(--ae-shadow-1), inset 0 -2px 0 var(--gold); }
+.fl-to { color: var(--mute); }
+.fl-sum { font-size: 11px; color: var(--dim); white-space: nowrap; }
+.fl .trow { height: 30px; }
+.fl-ico { width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; flex: none; color: var(--dim); }
+.fl-ico.dir { background: var(--raise); color: var(--gold-ink); }
+.fl-pre { margin: 0; padding: 12px 16px; font: 400 11.5px/1.55 var(--f-num); color: var(--text2); white-space: pre-wrap; word-break: break-word; }

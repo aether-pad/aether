@@ -1,0 +1,55 @@
+/* Sim Lab — scoped .sim- */
+.sim { height: 100%; container-type: inline-size; }
+.sim-cfg { width: 268px; flex: none; background: var(--panel); }
+.sim-strats { flex: 1 1 auto; min-height: 120px; }
+.sim-strat { padding: 6px 10px 7px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.sim-strat:hover { background: var(--raise2); }
+.sim-strat.on { background: var(--you-a); box-shadow: inset 0 0 0 1px var(--you-b); }
+.sim-check { width: 13px; height: 13px; border: 1px solid var(--line3); border-radius: 2px; display: grid; place-items: center; font: 700 9px var(--f-num); color: var(--ink); flex: none; }
+.sim-check.on { background: var(--you); border-color: var(--you); }
+.sim-sname { white-space: nowrap; font-weight: 600; font-size: 12.5px; color: var(--text); }
+.sim-sdesc { font-size: 11.5px; line-height: 1.35; color: var(--dim); margin: 3px 0 4px 20px; }
+.sim-params { display: flex; flex-wrap: wrap; gap: 3px; }
+.sim-strat .sim-params { margin-left: 20px; }
+.sim-p { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; line-height: 13px; gap: 4px; height: 15px; align-items: center; padding: 0 4px; border: 1px solid var(--line2); border-radius: 2px; font: 500 9.5px/1 var(--f-num); color: var(--text2); background: var(--bg); }
+.sim-p > span { color: var(--mute); margin-right: 4px; }
+.sim-form { padding: 8px 10px; border-top: 1px solid var(--line2); display: flex; flex-direction: column; gap: 6px; background: var(--panel2); flex: none; }
+.sim-fr { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.sim-fr > .cap { width: 52px; flex: none; }
+.sim-honest { font-size: 10.5px; line-height: 1.45; color: var(--dim); background: var(--raise); border-radius: 6px; padding: 6px 8px; }
+.sim-tapes { flex: none; max-height: 190px; overflow: auto; }
+.sim-tape { display: flex; gap: 8px; align-items: center; padding: 3px 10px; font-size: 11px; cursor: pointer; border-bottom: 1px solid var(--line); }
+.sim-tape:hover { background: var(--raise2); }
+.sim-tape.on .mono { color: var(--you); }
+.sim-tape .num { font-size: 10px; }
+.sim-chart { flex: 1 1 50%; min-height: 150px; position: relative; padding: 4px 4px 2px; display: flex; flex-direction: column; }
+.sim-chart > div { flex: 1; }
+.sim-leg { display: inline-flex; align-items: center; gap: 5px; height: 18px; padding: 0 6px; border: 1px solid var(--line); border-radius: 2px; font: 600 10px/1 var(--f-cap); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); cursor: pointer; white-space: nowrap; }
+.sim-leg:hover { border-color: var(--line3); }
+.sim-leg.on { border-color: var(--you-b); color: var(--text); }
+.sim-leg i, .sim-dot { width: 8px; height: 3px; border-radius: 1px; display: inline-block; flex: none; background: var(--line3); }
+.sim-prog { width: 34px; height: 3px; background: var(--bg); border: 1px solid var(--line2); position: relative; overflow: hidden; }
+.sim-prog b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--text2); }
+.sim .split > .pane.grow { min-height: 0; }
+.sim-detail { width: 250px; flex: none; background: var(--panel); }
+.sim-h { margin: 10px 0 4px; display: block; }
+.sim-brk { display: grid; grid-template-columns: minmax(0, 1fr) 22px 30px 58px; gap: 6px; font-size: 11.5px; padding: 2px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.sim-brk .num { text-align: right; font-size: 11px; }
+.sim-bottom { flex: 1 1 50%; min-height: 170px; border-top: 1px solid var(--line); }
+@container (max-width: 1120px) {
+  .sim-lo { display: none; }
+  .sim-detail { width: 210px; }
+}
+@container (max-width: 760px) {
+  .sim-cfg { width: 220px; }
+  .sim-detail { display: none; }
+  .sim-lo2 { display: none; }
+}
+
+/* Aether: strategies in a list, legends as small labels */
+.sim-cfg { background: var(--panel); border-radius: var(--r); }
+.sim-strat { margin: 2px 6px; border-bottom: 0; border-radius: 8px; transition: background-color 160ms var(--ease); }
+.sim-check.on { background: var(--leaf); border-color: var(--gold-ink); color: var(--ink); }
+.sim-form { background: transparent; border-top-color: var(--line); }
+.sim-leg { border: 0; border-radius: 5px; background: var(--raise); height: 20px; }
+.sim-leg.on { box-shadow: inset 0 0 0 1.5px var(--gold); }

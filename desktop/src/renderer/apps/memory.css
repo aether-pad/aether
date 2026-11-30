@@ -1,0 +1,30 @@
+/* Memory app — every rule scoped under .mem (shared pieces in systems.css) */
+.mem { display: flex; flex-direction: column; flex: 1; min-height: 0; container-type: inline-size; background: var(--panel); }
+.mem-head { display: flex; gap: 12px; padding: 14px 14px 13px; border-bottom: 1px solid var(--line); background: var(--panel2); flex: none; }
+.mem-cell { width: 28px; height: 28px; border-radius: 50%; border: 2px solid; flex: none; margin-top: 1px; position: relative; }
+.mem-title { font: 600 17px/1.25 var(--f-display); letter-spacing: 0.04em; color: var(--text); margin-top: 8px; text-wrap: balance; }
+.mem-sum { font-size: 12.5px; line-height: 1.5; color: var(--text2); margin-top: 4px; max-width: 70ch; }
+.mem-body { display: flex; flex: 1; min-height: 0; }
+.mem-main { padding: 14px 16px; flex: 1; min-width: 0; }
+.mem-side { width: 320px; flex: none; border-left: 1px solid var(--line); background: var(--panel); }
+.mem .section .sx-way { padding: 0 0 9px; }
+.mem .section > .row .sx-way { padding: 0; flex: 1; }
+@container (max-width: 620px) {
+  .mem-body { flex-direction: column; overflow: auto; }
+  .mem-main { flex: none; overflow: visible; }
+  .mem-side { width: auto; border-left: 0; border-bottom: 1px solid var(--line); flex: none; overflow: visible; order: -1; }
+}
+.mem-side .kv .v { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.mem-bar { position: relative; display: inline-block; width: 64px; height: 6px; background: var(--raise); border-radius: 3px; overflow: hidden; vertical-align: middle; }
+.mem-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--leaf); border-radius: 3px; }
+.mem-bar.val i { border-radius: 0; }
+.mem-bar.val i.pos { background: var(--pos); }
+.mem-bar.val i.neg { background: var(--neg); }
+.mem-bar.val b { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--dim); }
+.mem-file { margin-top: 10px; font-size: 10.5px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mem-link { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 6px; margin: 0 -6px; border-radius: 6px; cursor: pointer; font-size: 12px; color: var(--text2); transition: background-color 160ms var(--ease); }
+.mem-link:hover { background: var(--raise); color: var(--text); }
+.mem-rel { width: 54px; flex: none; font: 600 10px/1 var(--f-num); text-transform: uppercase; color: var(--dim); }
+.mem-fills { margin-top: 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.mem-fills .trow { font-size: 11.5px; }
+.mem-ask { font: 600 12px/1 var(--f-ui); color: var(--neg); white-space: nowrap; }

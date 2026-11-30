@@ -1,0 +1,9 @@
+{
+  "note": "Placeholder. Nothing is deployed on any chain. An address appears here only after a contract is live and its source is verified on that chain's explorer.",
+  "chains": {
+    "elysium": { "name": "Elysium", "chainId": null, "status": "coming soon", "vaultFactory": null, "guard": null },
+    "hyperevm": { "name": "HyperEVM", "chainId": 999, "status": "coming soon", "vaultFactory": null, "guard": null },
+    "base": { "name": "Base", "chainId": 8453, "status": "coming soon", "vaultFactory": null, "guard": null },
+    "bnb": { "name": "BNB Chain", "chainId": 56, "status": "coming soon", "vaultFactory": null, "guard": null }
+  }
+}

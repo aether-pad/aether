@@ -1,0 +1,24 @@
+{
+  "name": "aether",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Aether: an AI trading agent that runs on your Mac. Trader, memory, voice and a desktop of its own. No open ports.",
+  "type": "module",
+  "workspaces": [
+    "core",
+    "desktop"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "daemon": "node core/src/daemon.js",
+    "test": "npm test -w core",
+    "app": "npm run start -w desktop",
+    "demo": "npm run demo -w desktop",
+    "agent": "node core/scripts/agent.js",
+    "app:bundle": "npm run bundle -w desktop",
+    "app:install": "npm run bundle:install -w desktop",
+    "app:release": "npm run release -w desktop --"
+  }
+}

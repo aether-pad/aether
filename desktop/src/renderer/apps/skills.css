@@ -1,0 +1,13 @@
+/* Skills — scoped .sk- (shared pieces in systems.css) */
+.sk { background: var(--panel); }
+.sk .sx-way { padding-top: 12px; }
+.sk-row { display: flex; align-items: center; gap: 10px; margin: 0 8px; padding: 8px 10px; border-radius: 8px; cursor: pointer; transition: background-color 160ms var(--ease); }
+.sk-row:hover { background: var(--raise); }
+.sk-row.sel { background: var(--you-a); box-shadow: inset 0 0 0 1px var(--you-b); }
+.sk-row.off .sk-name { color: var(--dim); }
+.sk-name { font: 700 13px/1.25 var(--f-ui); color: var(--text); }
+.sk-desc { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+.sk-title { font: 600 16px/1.25 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); }
+.sk-title::first-letter { color: var(--rubric); }
+.sk-tool { font: 500 11px/1 var(--f-num); padding: 4px 7px; background: var(--panel2); border-radius: 5px; color: var(--text); }
+.sk .section .sx-way { padding: 4px 0 8px; }

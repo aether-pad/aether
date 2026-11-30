@@ -1,0 +1,32 @@
+/* Telegram — scoped .tg- (shared pieces in systems.css) */
+.tg { background: var(--panel); }
+.tg .sx-pass { --notch: var(--panel); }
+.tg-lamp { width: 12px; height: 12px; border-radius: 3px; background: var(--neg); flex: none; }
+.tg-lamp.on { background: var(--pos); }
+.tg-status { margin-top: 10px; }
+.tg-code { font: 600 12.5px/1 var(--f-num); color: var(--text); background: var(--panel2); border-radius: 5px; padding: 4px 7px; white-space: nowrap; display: inline-block; }
+.tg-send { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.tg-send .tg-code { font-size: 15px; padding: 7px 10px; cursor: copy; }
+.tg-copyhint { font-size: 11px; color: var(--dim); margin-top: 5px; white-space: nowrap; }
+.tg-fine { font-size: 11.5px; color: var(--dim); line-height: 1.45; margin-top: 10px; max-width: 420px; }
+.tg-how { margin: 0; padding: 12px 14px 4px 32px; font-size: 12.5px; line-height: 1.6; color: var(--text2); }
+.tg-how li + li { margin-top: 3px; }
+.tg-how li::marker { font: 700 11.5px var(--f-num); color: var(--gold-ink); }
+.tg-how b { color: var(--text); font-weight: 700; }
+.tg-token-f, .tg-owner-f { padding: 10px 14px 12px; gap: 6px; align-items: center; }
+.tg-token-f .input, .tg-owner-f .input { height: 30px; border-radius: 7px; max-width: 360px; }
+.tg-owner .tg-fine { margin: 0; padding: 0 14px 12px; }
+.tg-err { font-size: 11.5px; padding: 0 14px 10px; }
+.tg-at { font: 600 15px/1 var(--f-num); color: var(--dim); flex: none; }
+.tg-owner-n { font: 700 15px/1.2 var(--f-num); color: var(--text); }
+.tg-chat { min-height: 40px; padding: 6px 14px; }
+.tg-chat.confirm { background: var(--neg-a); }
+.tg-chat .ico { flex: none; color: var(--dim); }
+.tg-chat-n { font: 600 13px/1.2 var(--f-ui); color: var(--text); }
+.tg-chat .mono { font-size: 11px; color: var(--dim); }
+.tg-ask { font: 600 12px/1 var(--f-ui); color: var(--neg); }
+.tg-none { font-size: 12px; color: var(--dim); }
+.tg-appr > * { padding-left: 14px; padding-right: 14px; }
+.tg-cmds { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 18px; padding: 8px 14px; }
+.tg-cmd { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; align-items: baseline; min-height: 24px; font-size: 12px; color: var(--dim); }
+.tg-cmd .mono { color: var(--gold-ink); font-size: 12px; }

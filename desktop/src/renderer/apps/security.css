@@ -1,0 +1,15 @@
+/* Security — scoped .sc- (shared pieces in systems.css) */
+.sc { background: var(--panel); }
+.sc-head .ico { flex: none; }
+.sc-head.ok .ico { color: var(--pos); }
+.sc-head.bad .ico { color: var(--neg); }
+.sc-ports { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.sc-ports .num { font-size: 24px; font-weight: 600; line-height: 1; }
+.sc-head:not(.ok):not(.bad) .sx-pass-k { color: var(--text2); }
+.sc-row { min-height: 38px; }
+.sc-row .sx-gate { width: 52px; }
+.sc-label { font: 600 12.5px/1.3 var(--f-ui); color: var(--text); }
+.sc-detail { font-size: 11px; color: var(--dim); max-width: 46%; }
+.sc-shell { align-items: flex-start; }
+.sc-shell .ico { margin-top: 2px; flex: none; color: var(--dim); }
+.sc-code { font-size: 10.5px; color: var(--text2); background: var(--raise); padding: 1px 4px; border-radius: 4px; }

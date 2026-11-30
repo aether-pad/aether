@@ -1,0 +1,64 @@
+/* Vault — scoped .vt- (shared pieces live in ui/guard.css as .e2-) */
+.vt { background: var(--bg); }
+.vt-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vt-tiles .tile .s { font-size: 10.5px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vt-arm.armed { background: linear-gradient(var(--neg-a), var(--neg-a)), var(--panel); }
+.vt-strip { padding: 8px 12px; border-bottom: 1px solid var(--line); flex: none; }
+.vt-map { display: grid; grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr); align-items: center; gap: 4px; padding: 12px; border-bottom: 1px solid var(--line); }
+.vt-card { display: flex; flex-direction: column; gap: 3px; padding: 9px 11px; border: 1px solid var(--line2); border-radius: 3px; background: var(--panel2); min-width: 0; align-self: stretch; }
+.vt-card.vault { border-color: var(--you-b); }
+.vt-card.gmgn { border-style: dashed; }
+.vt-card.gmgn.empty { border-color: var(--agent-b); }
+.vt-bal { font: 600 19px/1.1 var(--f-num); color: var(--text); }
+.vt-bal small { font-size: 10.5px; color: var(--dim); margin-left: 4px; }
+.vt-arrow { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--dim); font: 600 9px/1 var(--f-cap); letter-spacing: 0.1em; text-transform: uppercase; }
+.vt-oneway { display: flex; gap: 5px; align-items: flex-start; font-size: 11px; line-height: 1.4; color: var(--cau); margin-top: 4px; }
+.vt-oneway .ico { flex: none; margin-top: 1px; }
+.vt-gform { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.vt-gform .input { height: 24px; }
+.vt-row.off { opacity: 0.55; }
+.vt-row .num { font-size: 12px; }
+.vt-name { cursor: text; border-bottom: 1px dotted var(--line3); color: var(--text); }
+.vt-none { padding: 10px 12px; font-size: 12px; color: var(--dim); }
+.vt-foot { padding: 8px 12px 12px; }
+.vt-moves { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; padding: 12px; }
+.vt-mc { border: 1px solid var(--line2); border-radius: 3px; background: var(--panel2); padding: 10px 11px; min-width: 0; }
+.vt-mc.danger { border-color: var(--neg-b); background: linear-gradient(var(--neg-a), var(--neg-a)), var(--panel2); grid-column: 1 / -1; }
+.vt-mh { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.vt-mt { font-size: 13px; font-weight: 600; color: var(--text); display: inline-flex; gap: 6px; align-items: center; }
+.vt-mc.danger .vt-mt { color: var(--neg); }
+.vt-mf { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; align-items: end; }
+.vt-mf select.input { height: 26px; }
+.vt-mgo { display: flex; align-items: flex-end; }
+.vt-mgo .btn { height: 26px; }
+.vt-pv { display: flex; flex-direction: column; gap: 8px; }
+.vt-pv .kv { grid-template-columns: auto minmax(0, 1fr); }
+.vt-pv .kv > .v { white-space: normal; font-size: 11.5px; }
+.vt-dry { display: flex; gap: 6px; align-items: center; font-size: 11.5px; padding: 5px 8px; border-radius: 2px; background: var(--raise); color: var(--text2); border: 1px solid var(--line2); }
+.vt-dry.real { background: var(--neg-a); color: var(--neg); border-color: var(--neg-b); }
+.vt-wd { box-shadow: inset 0 0 0 1px var(--neg-b); border-radius: 8px; }
+.vt-phrase { max-width: 700px; border-bottom: 0; }
+.vt-rules { margin: 0 0 12px; padding-left: 18px; font-size: 12px; line-height: 1.6; color: var(--text2); }
+.vt-warn { display: flex; gap: 7px; align-items: center; padding: 7px 10px; margin-bottom: 10px; background: var(--neg-a); border: 1px solid var(--neg-b); border-radius: 2px; color: var(--neg); font-size: 12px; font-weight: 500; }
+.vt-words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; user-select: none; -webkit-user-select: none; }
+.vt-word { display: flex; align-items: baseline; gap: 8px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line2); border-radius: 2px; }
+.vt-word .i { font: 500 10.5px var(--f-num); color: var(--mute); width: 16px; text-align: right; }
+.vt-word .w { font: 600 15px var(--f-num); color: var(--text); letter-spacing: 0.02em; }
+.vt-check { display: grid; grid-template-columns: repeat(3, minmax(0, 160px)); gap: 10px; }
+.vt-bsc { margin: 0 12px 12px; padding: 9px 11px; border: 1px solid var(--agent-b); border-radius: 3px; background: var(--panel2); }
+
+/* Aether: wallets as charter cards, moves as cloud cards */
+.vt-map { gap: 8px; padding: 10px; border-bottom: 0; }
+.vt-card { border: 0; border-radius: var(--r); background: var(--panel); padding: 12px 14px; gap: 5px; }
+.vt-card.vault { background: var(--raise); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.vt-card.gmgn { border: 0; box-shadow: inset 0 0 0 1px var(--line2); }
+.vt-card.gmgn.empty { box-shadow: inset 0 0 0 1px var(--cau-b); }
+.vt-bal { font-size: 22px; }
+.vt-arrow { color: var(--gold-ink); text-transform: none; letter-spacing: 0; font: 700 11px/1.2 var(--f-ui); }
+.vt-moves { gap: 8px; padding: 10px; }
+.vt-mc { border: 0; border-radius: var(--r); background: var(--panel); padding: 12px 14px; }
+.vt-mc.danger { border: 0; box-shadow: inset 0 0 0 1px var(--neg-b); background: var(--panel); }
+.vt-mt { font-size: 14px; font-weight: 700; }
+.vt-word { border: 0; border-radius: 6px; background: var(--panel2); }
+.vt-bsc { border: 0; border-radius: var(--r); background: var(--panel); box-shadow: inset 0 0 0 1px var(--agent-b); margin: 0 10px 10px; padding: 12px 14px; }
+.vt-strip { border-bottom: 0; }

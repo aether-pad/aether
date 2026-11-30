@@ -1,0 +1,32 @@
+{
+  "name": "@aether/desktop",
+  "productName": "Aether",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main/main.mjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.renderer.json --noEmit && tsc -p tsconfig.main.json --noEmit",
+    "start": "node scripts/build.mjs && node scripts/run.mjs",
+    "demo": "node scripts/build.mjs && node scripts/run.mjs --demo",
+    "bundle": "node scripts/build.mjs && node scripts/brand.mjs",
+    "bundle:install": "node scripts/build.mjs && node scripts/brand.mjs --install",
+    "release": "node scripts/package.mjs",
+    "shot": "node scripts/shot.mjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  },
+  "description": "Trade above the clouds. The Mac app for the Aether trading agent: watches new coins on Elysium and 14 more chains and trades them on paper until you arm it."
+}

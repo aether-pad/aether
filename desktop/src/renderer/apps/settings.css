@@ -1,0 +1,47 @@
+/* Settings: a table of contents on the left (the current chapter is lifted onto cloud with a gold
+ * edge and a star); the settings sit on the right as plain, legible rows. */
+.st-nav { background: var(--panel2); padding: 8px 6px; }
+.st-nav .scroll { display: flex; flex-direction: column; gap: 2px; }
+.st-ns {
+  position: relative; display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 10px; flex: none;
+  border: 0; border-radius: 7px; background: transparent; color: var(--dim); text-align: left; cursor: pointer;
+  font: 600 12.5px/1 var(--f-ui);
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.st-ns:hover { color: var(--text); background: var(--raise); }
+.st-ns.on { color: var(--text); background: var(--panel); font-weight: 700; box-shadow: var(--ae-shadow-1), inset 2px 0 0 var(--gold); }
+.st-ns.on::before {
+  content: ""; width: 13px; height: 13px; flex: none; background: currentColor;
+  -webkit-mask: var(--star) center / 11px 11px no-repeat; background: var(--gold);
+}
+.st-ns.on .num { color: var(--text2) !important; }
+.st-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--you); flex: none; }
+.st-ns.on .st-dot { background: var(--you-fill); }
+.st-sep { height: 1px; margin: 8px 6px; background: var(--line); flex: none; }
+.st-grp { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.st-gt { padding: 16px 14px 6px; color: var(--text) !important; font: 600 12.5px/1.2 var(--f-display) !important; letter-spacing: 0.1em !important; text-transform: uppercase; }
+.st-gt::first-letter { color: var(--rubric); }
+.st-f { display: flex; align-items: center; gap: 14px; padding: 7px 14px; min-height: 42px; }
+.st-f:hover { background: var(--raise2); }
+.st-f.dirty { background: var(--you-a); }
+.st-l { flex: 1; min-width: 0; }
+.st-label { font-size: 13px; color: var(--text); font-weight: 600; }
+.st-hint { font-size: 11.5px; color: var(--dim); margin-top: 2px; line-height: 1.4; }
+.st-c { flex: none; }
+.st-num { width: 80px; text-align: right; }
+.st-unit { width: 40px; font: 700 10.5px/1 var(--f-num); color: var(--mute); }
+.st-range { width: 120px; accent-color: var(--gold-ink); height: 4px; }
+.st-note { margin: 10px 14px; padding: 10px 12px; border: 1px solid var(--line2); background: var(--panel2); border-radius: var(--r-sm); font-size: 12.5px; color: var(--dim); line-height: 1.5; }
+.st-note b { color: var(--text); }
+.st-strat { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel2); }
+.st-strat select { min-width: 180px; }
+.st-sd { font-size: 12px; color: var(--text2); line-height: 1.4; }
+.st-sp { color: var(--text2); }
+.st-arm.armed { background: var(--neg-a); }
+.st-c .seg { flex-wrap: nowrap; }
+.st-adv { display: flex; align-items: center; gap: 6px; margin: 4px 14px 6px; padding: 4px 0; border: 0; background: transparent; color: var(--dim); font: 600 12px/1 var(--f-ui); cursor: pointer; }
+.st-adv:hover { color: var(--text); }
+.st-adv svg { transition: transform 160ms var(--ease); }
+.st-adv svg.st-adv-open { transform: rotate(90deg); }
+.st-err { color: var(--neg); }
+@media (prefers-reduced-motion: reduce) { .st-ns, .st-adv svg { transition: none; } }

@@ -1,0 +1,27 @@
+{
+  "name": "@aether/core",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./src/client.js",
+    "./paths": "./src/paths.js"
+  },
+  "scripts": {
+    "start": "node src/daemon.js",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@scure/base": "2.4.0",
+    "@scure/bip39": "2.4.0",
+    "gmgn-cli": "1.7.1"
+  },
+  "devDependencies": {
+    "ws": "8.22.2"
+  }
+}

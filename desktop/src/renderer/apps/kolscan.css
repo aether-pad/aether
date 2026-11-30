@@ -1,0 +1,9 @@
+.ks-row { cursor: default; }
+.ks-rank { color: var(--mute); font-size: 11px; display: flex; align-items: center; }
+.ks-rank.top { color: var(--text); font-weight: 700; }
+.ks-who { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; }
+.ks-name { font-weight: 600; color: var(--text); font-size: 12.5px; }
+.ks-wr { flex: 1; height: 5px; background: var(--bg); border: 1px solid var(--line2); border-radius: 1px; position: relative; overflow: hidden; min-width: 30px; }
+.ks-wr > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--text2); }
+.ks-wr > i.pos { background: var(--pos); }
+.ks-wr { border: 0; border-radius: 3px; background: var(--raise2); height: 6px; }

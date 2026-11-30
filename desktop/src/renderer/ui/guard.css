@@ -1,0 +1,88 @@
+/* Guard (Aether look) — typed confirmations, second clicks, code fields. Scoped .g- */
+.g-typed { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--neg-b); background: linear-gradient(var(--neg-a), var(--neg-a)), var(--panel2); border-radius: var(--r); }
+.g-typed.cau { border-color: var(--cau-b); background: linear-gradient(var(--cau-a), var(--cau-a)), var(--panel2); }
+.g-t { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13px; color: var(--text); }
+.g-typed.neg .g-t .ico { color: var(--neg); }
+.g-typed.cau .g-t .ico { color: var(--cau); }
+.g-d { font-size: 12px; line-height: 1.5; color: var(--text2); }
+.g-l { font-size: 11.5px; color: var(--dim); }
+.g-ph { font: 700 12px var(--f-num); color: var(--text); background: var(--bg); border: 1px solid var(--line3); border-radius: 4px; padding: 0 5px; letter-spacing: 0.04em; }
+.g-row { gap: 6px; }
+.g-row .input { height: 26px; }
+.g-code { width: 104px; flex: none; text-align: center; letter-spacing: 0.25em; font-size: 13px !important; }
+.g-acts { gap: 6px; }
+.g-hint { font-size: 11px; color: var(--mute); }
+.g-err { font-size: 11.5px; color: var(--neg); line-height: 1.4; }
+.btn.solidneg:not(:disabled) { background: var(--neg); color: var(--ink); border-color: var(--neg); font-weight: 700; }
+.btn.solidneg:not(:disabled):hover { background: var(--neg-fill); color: var(--ink); }
+.btn.cauf { color: var(--cau); border-color: var(--cau-b); background: var(--cau-a); }
+.g-c2 { padding: 9px 12px; border: 1px solid var(--neg-b); background: var(--neg-a); border-radius: var(--r-sm); }
+.g-c2.cau { border-color: var(--cau-b); background: var(--cau-a); }
+.g-c2.you { border-color: var(--you-b); background: var(--you-a); }
+.g-q { font-size: 12px; color: var(--text); line-height: 1.4; }
+.g-c2 .g-d { margin-top: 5px; font-size: 11.5px; }
+.g-note { display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px; line-height: 1.45; color: var(--dim); }
+.g-note .ico { flex: none; margin-top: 2px; }
+.g-note.neg { color: var(--neg); }
+.g-note.cau { color: var(--cau); }
+.g-note.pos { color: var(--pos); }
+
+/* Shared by the Launch, Vault and Remote apps (kept here, not in styles.css). Tabs read as signs: the current one is the yellow signboard. */
+.e2-tabs { display: flex; gap: 3px; padding: 6px 8px; border-bottom: 1px solid var(--line); background: var(--panel2); flex: none; overflow-x: auto; }
+.e2-tabs button { height: 28px; padding: 0 11px; border: 0; border-radius: 7px; background: transparent; color: var(--dim); font: 600 12.5px/1 var(--f-ui); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.e2-tabs button:hover { color: var(--text); background: var(--raise); }
+.e2-tabs button.on { color: var(--text); background: var(--panel); font-weight: 700; box-shadow: var(--ae-shadow-1), inset 0 -2px 0 var(--gold); }
+.e2-tabs .n { font: 600 10.5px var(--f-num); color: var(--mute); letter-spacing: 0; }
+.e2-tabs button.on .n { color: var(--text2); }
+.e2-tabs .n.hot { color: #fff; background: var(--neg-fill); border-radius: 4px; padding: 1px 5px; opacity: 1; }
+.e2-sec { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.e2-sec > .cap:first-child, .e2-sh { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.e2-p { font-size: 13px; line-height: 1.55; color: var(--text2); margin: 0 0 10px; max-width: 62ch; }
+.e2-fine { font-size: 11.5px; line-height: 1.45; color: var(--dim); }
+.e2-lamp { width: 9px; height: 9px; border-radius: 2px; border: 1px solid var(--line3); background: var(--bg); flex: none; }
+.e2-lamp.pos { background: var(--pos); border-color: var(--pos); }
+.e2-lamp.cau { background: var(--cau); border-color: var(--cau); }
+.e2-lamp.neg { background: var(--neg); border-color: var(--neg); }
+.e2-banner { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.4; color: var(--text2); flex: none; }
+.e2-banner > .ico { flex: none; }
+.e2-banner.cau { background: var(--cau-a); }
+.e2-banner.cau > .ico { color: var(--cau); }
+.e2-banner.neg { background: var(--neg-a); }
+.e2-banner.neg > .ico { color: var(--neg); }
+.e2-banner.you { background: var(--you-a); }
+.e2-banner.you > .ico { color: var(--you); }
+.e2-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.e2-field > label { font: 600 11px/1 var(--f-ui); color: var(--dim); display: flex; gap: 6px; align-items: center; }
+.e2-field > label .grow { flex: 1; }
+.e2-field .input { height: 30px; }
+.e2-field textarea.input { height: auto; }
+.e2-swrow { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.e2-swrow:last-child { border-bottom: 0; }
+.e2-swrow .t { font-size: 13px; color: var(--text); font-weight: 600; }
+.e2-swrow .h { font-size: 11.5px; color: var(--dim); line-height: 1.4; margin-top: 1px; }
+.e2-swrow .w { font-size: 11px; color: var(--cau); line-height: 1.4; margin-top: 2px; display: flex; gap: 5px; align-items: flex-start; }
+.e2-swrow .w .ico { flex: none; margin-top: 1px; }
+.e2-pre { margin: 0; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line2); border-radius: 6px; font: 400 11px/1.55 var(--f-num); color: var(--text2); white-space: pre-wrap; word-break: break-word; user-select: text; }
+.e2-addr { font: 400 11.5px var(--f-num); color: var(--text2); }
+
+/* ExitPlan */
+.xp { display: flex; flex-direction: column; gap: 4px; }
+.xp-row { display: flex; align-items: center; gap: 6px; }
+.xp-row select { width: 120px; height: 24px; }
+.xp-row .input { height: 24px; }
+.xp-row.bad .input { border-color: var(--neg-b); }
+.xp-u { font-size: 11px; color: var(--dim); white-space: nowrap; }
+.xp-none { font-size: 11.5px; color: var(--cau); padding: 2px 0; }
+.xp-add { gap: 4px; margin-top: 2px; }
+
+/* BuyBox */
+.bb { display: flex; flex-direction: column; gap: 6px; }
+.bb-row { gap: 4px; }
+.bb-row .btn.sm { height: 24px; padding: 0 8px; font-size: 11.5px; }
+.bb-in { width: 60px; height: 24px; text-align: right; }
+.bb-cash { font-size: 10.5px; color: var(--mute); }
+.bb-msg { font-size: 11.5px; line-height: 1.4; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bb-msg.pos { color: var(--pos); }
+.bb-msg.neg { color: var(--neg); }
+.g-code::placeholder { letter-spacing: 0.02em; font-size: 11px; }
+.e2-field > label .btn { height: 18px; padding: 0 6px; }

@@ -1,0 +1,55 @@
+/* RelayBoard: the Feed for relay chains (Elysium first). Prefix .rb- (figure, stage and charter pieces live in board.css) */
+.rb-root { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--bg); }
+.rb-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; flex: none; min-height: 30px; flex-wrap: wrap; }
+.rb-q { width: 260px; height: 28px; }
+.rb-src { font: 400 10.5px var(--f-num); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
+.rb-src.cau { color: var(--cau); }
+.rb-src.neg { color: var(--neg); }
+.rb-note { display: flex; align-items: center; gap: 8px; margin: 0 8px 8px; padding: 8px 10px; font-size: 12px; color: var(--text2); background: var(--vellum); border: 1px solid var(--line2); border-radius: 8px; flex: none; }
+.rb-main { display: flex; flex: 1; min-height: 0; gap: 8px; padding: 0 8px 8px; }
+.rb-list { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line2); border-radius: var(--r); overflow: hidden; box-shadow: var(--ae-shadow-1); }
+.rb-head { display: flex; align-items: center; height: 28px; padding: 0 8px 0 12px; flex: none; background: var(--panel2); border-bottom: 3px double var(--line2); }
+.rb-head .rb-c { font: 600 10.5px/1 var(--f-ui); color: var(--dim); }
+.rb-row { display: flex; align-items: center; height: 34px; padding: 0 8px 0 12px; cursor: pointer; border-bottom: 1px solid var(--line); transition: background-color var(--ae-dur-1) var(--ease); }
+.rb-row:hover { background: var(--raise2); }
+.rb-row.sel { background: var(--you-a); box-shadow: inset 0 0 0 1px var(--you-b); }
+.rb-c { width: 62px; flex: none; padding-right: 8px; overflow: hidden; white-space: nowrap; }
+.rb-c.r { text-align: right; display: flex; justify-content: flex-end; }
+.rb-c.w { width: 92px; }
+.rb-c.sym { flex: 1 0 180px; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rb-c.sym .stack { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rb-c.sym .n { font: 500 11.5px/1.1 var(--f-ui); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rb-c.sym .v { font: 500 10px/1.1 var(--f-ui); color: var(--dim); }
+.rb-row .num { font-size: 11.5px; }
+.rb-detail .tr-sec-t .rb-src { margin-left: auto; font-size: 10px; font-weight: 400; }
+.rb-wins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.rb-wins > div { display: flex; flex-direction: column; gap: 3px; }
+.rb-wins .num { font-size: 11px; }
+.rb-desc { margin-top: 8px; font-size: 12px; color: var(--text2); line-height: 1.5; max-height: 84px; overflow: auto; }
+.rb-holders { display: flex; flex-direction: column; gap: 4px; }
+.rb-h { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+.rb-h .tags { display: flex; gap: 3px; }
+
+/* paper */
+.rb-pb { display: flex; flex-direction: column; gap: 8px; }
+.rb-pb-t { font: 600 11.5px/1.2 var(--f-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); }
+.rb-pb-t::first-letter { color: var(--rubric); }
+.rb-pb-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.rb-pb-row.two { grid-template-columns: 1fr 1fr; }
+.rb-pb-row .ab-sign, .rb-pb-row .ab-fac { height: 36px; padding: 0 6px; font-family: var(--f-num); }
+.rb-msg { font-size: 11.5px; line-height: 1.4; }
+.rb-msg.pos { color: var(--pos); }
+.rb-msg.neg { color: var(--neg); }
+.rb-acct { padding: 10px; flex: none; }
+.rb-acct .bp-stub { align-items: flex-start; }
+.rb-acct-s { font: 600 12px/1.25 var(--f-ui); color: var(--text2); }
+.rb-prow { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; cursor: pointer; border-bottom: 1px solid var(--line); }
+.rb-prow:hover { background: var(--raise2); }
+.rb-prow .num { font-size: 12px; }
+.rb-prow.closed { opacity: 0.7; }
+.rb-st { font: 700 12px/1 var(--f-ui); color: var(--dim); }
+.rb-st.open { color: var(--pos); }
+.rb-foot { padding: 8px 12px; font-size: 11px; border-top: 1px solid var(--line); flex: none; }
+.rb-extra { border-top: 1px solid var(--line); }
+
+.rb-main.has-sel .rb-c.opt { display: none; }

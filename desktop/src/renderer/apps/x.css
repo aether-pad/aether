@@ -1,0 +1,32 @@
+.xa-warn { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); background: var(--cau-a); font-size: 12px; color: var(--text2); flex: none; }
+.xa-warn.neg { background: var(--neg-a); }
+.xa-watches { margin: 10px 10px 0; padding: 10px 12px; border-radius: var(--r); background: var(--panel2); flex: none; }
+.xa-wl { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px; margin-top: 8px; }
+.xa-w { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 4px 0 8px; border: 0; border-radius: 7px; background: var(--raise); font-size: 12px; min-width: 0; }
+.xa-w.off { opacity: 0.55; }
+.xa-w .cap { width: 40px; flex: none; }
+.xa-post { margin: 6px 10px 0; padding: 10px 12px 8px; border-radius: var(--r); background: var(--panel); }
+.xa-post:hover { background: var(--raise); }
+.xa-head { gap: 6px; font-size: 12px; }
+.xa-handle { font-weight: 600; color: var(--text); }
+.xa-head .num { font-size: 10.5px; }
+.xa-text { margin: 5px 0 7px; font-size: 13.5px; line-height: 1.5; color: var(--text); word-break: break-word; }
+.xa-tag { color: var(--text); font-weight: 500; }
+.xa-mint { font-size: 11px; color: var(--dim); background: var(--raise); padding: 0 3px; border-radius: 2px; }
+.xa-foot { gap: 6px; flex-wrap: wrap; }
+.xa-foot .num { font-size: 10.5px; }
+.xa-tok { cursor: pointer; }
+.xa-tok:hover { background: var(--you-a); }
+.xa-pic { margin: 0 0 6px; max-width: 360px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line2); background: var(--bg); }
+.xa-pic img { display: block; width: 100%; max-height: 220px; object-fit: cover; }
+.xa-links { display: flex; flex-direction: column; gap: 3px; margin: 0 0 6px; }
+.xa-link { display: inline-flex; align-items: center; gap: 5px; max-width: 360px; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: var(--panel2); color: var(--you); font: 400 11.5px var(--f-ui); cursor: pointer; text-align: left; min-width: 0; }
+.xa-link:hover { background: var(--raise); }
+.xa-link .mute { font-size: 11px; min-width: 0; }
+.xa-act { height: 20px; }
+.btn.xa-launch { color: var(--gold-ink); background: var(--agent-a); border-color: var(--agent-b); font-weight: 700; }
+.btn.xa-launch:hover { background: color-mix(in srgb, var(--ae-gold) 22%, transparent); color: var(--text); }
+.xa-note { font-size: 11px; color: var(--dim); }
+
+.xa .scroll { padding-bottom: 10px; }
+.xa-handle { font-size: 13px; }

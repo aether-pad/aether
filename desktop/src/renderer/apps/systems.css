@@ -1,0 +1,101 @@
+/* systems.css: the shared pieces of the system apps (.sx-), in the manuscript look.
+   Gold leaf for the one next action, cloud buttons for the rest, Cinzel caps with a vermilion initial
+   for section names, a vellum charter with a double engraved frame for a summary card. */
+.sx-arrow { display: block; flex: none; }
+
+/* buttons: gilt (the primary action), quiet (everything else), stop */
+.sx-go, .sx-fac, .sx-stop {
+  height: 30px; padding: 0 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none;
+  border-radius: var(--ae-r-2); cursor: pointer; white-space: nowrap;
+  font: 600 12.5px/1 var(--f-ui);
+  transition: transform var(--ae-dur-1) var(--ease), background-color var(--ae-dur-1) var(--ease), border-color var(--ae-dur-1) var(--ease), box-shadow var(--ae-dur-1) var(--ease), opacity var(--ae-dur-1) var(--ease);
+}
+.sx-go { background: var(--leaf); color: var(--ink); border: 1px solid var(--gold-deep); box-shadow: var(--ae-inner), var(--ae-shadow-1); font-weight: 700; }
+.sx-go:hover { box-shadow: var(--ae-inner), 0 2px 4px rgba(120, 90, 10, 0.18), 0 6px 14px -4px rgba(120, 90, 10, 0.32); }
+.sx-fac { background: var(--panel); color: var(--text); border: 1px solid var(--line3); box-shadow: var(--ae-inner), var(--ae-shadow-1); }
+.sx-fac:hover { background: var(--raise); border-color: var(--silver-deep); }
+.sx-stop { background: transparent; color: var(--neg); border: 1px solid var(--neg-b); }
+.sx-stop:hover { background: var(--neg-a); }
+.sx-go:active, .sx-fac:active, .sx-stop:active { transform: scale(0.97); }
+.sx-go:disabled, .sx-fac:disabled, .sx-stop:disabled { opacity: 0.42; pointer-events: none; box-shadow: none; }
+.sx-go.sm, .sx-fac.sm, .sx-stop.sm { height: 24px; padding: 0 9px; font-size: 11.5px; border-radius: var(--r-sm); gap: 5px; }
+.sx-go.lg, .sx-fac.lg { height: 40px; padding: 0 18px; font-size: 13.5px; border-radius: var(--ae-r-3); }
+
+/* a small engraved count or code label */
+.sx-gate {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none;
+  height: 18px; min-width: 18px; padding: 0 5px; border-radius: 4px;
+  background: var(--panel); color: var(--text2); border: 1px solid var(--line3);
+  font: 600 10.5px/1 var(--f-num); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.sx-gate.signal { background: var(--agent-a); color: var(--gold-ink); border-color: var(--agent-b); }
+.sx-gate.pos { background: var(--pos-a); color: var(--pos); border-color: var(--pos-b); }
+.sx-gate.neg { background: var(--neg-a); color: var(--neg); border-color: var(--neg-b); }
+.sx-gate.cau { background: var(--cau-a); color: var(--cau); border-color: var(--cau-b); }
+.sx-gate.off { background: transparent; color: var(--dim); border-color: var(--line2); }
+
+/* section name: a gold star, Cinzel caps with a vermilion initial, a quiet hint on the right */
+.sx-way { display: flex; align-items: center; gap: 9px; padding: 14px 14px 7px; flex: none; }
+.sx-way-a { width: 11px; height: 11px; flex: none; background: var(--star) center / 11px 11px no-repeat; }
+.sx-way-a > * { display: none; }
+.sx-way-t { font: 600 12px/1.1 var(--f-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); white-space: nowrap; }
+.sx-way-t::first-letter { color: var(--rubric); }
+.sx-way-h { font-size: 11.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* the notice at the top of a screen: the one next thing to do, on vellum with a gold edge */
+.sx-board { margin: 12px 12px 4px; padding: 12px 14px; border-radius: var(--r); display: flex; align-items: center; gap: 12px; flex: none;
+  background: var(--vellum); color: var(--text); border: 1px solid var(--gold-deep); box-shadow: inset 0 0 0 3px var(--vellum), inset 0 0 0 4px var(--ae-gold-edge), var(--ae-shadow-1); }
+.sx-board .sx-arrow { width: 20px; height: 20px; color: var(--gold-ink); }
+.sx-board-t { font: 600 14px/1.25 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.sx-board-t::first-letter { color: var(--rubric); }
+.sx-board-s { font-size: 12px; line-height: 1.45; margin-top: 3px; color: var(--text2); }
+.sx-board.ok { border-color: var(--line3); box-shadow: inset 0 0 0 3px var(--vellum), inset 0 0 0 4px var(--line2), var(--ae-shadow-1); }
+.sx-board.ok .sx-board-s { color: var(--dim); }
+.sx-board.ok .sx-arrow { color: var(--pos); }
+.sx-board.bad { border-color: var(--neg-b); box-shadow: inset 0 0 0 3px var(--vellum), inset 0 0 0 4px var(--neg-b), var(--ae-shadow-1); }
+.sx-board.bad .sx-board-s { color: var(--text2); }
+.sx-board.bad .sx-arrow { color: var(--neg); }
+
+/* step rail */
+.sx-steps { list-style: none; margin: 0; padding: 12px 12px 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: none; }
+.sx-step { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); font: 600 12px/1 var(--f-ui); }
+.sx-step-n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--panel); border: 1px solid var(--line3); color: var(--text2); font: 600 11px/1 var(--f-num); transition: background-color var(--ae-dur-2) var(--ease), color var(--ae-dur-2) var(--ease); }
+.sx-step.done { color: var(--text2); }
+.sx-step.done .sx-step-n { background: var(--pos-a); color: var(--pos); border-color: var(--pos-b); }
+.sx-step.now { color: var(--text); }
+.sx-step.now .sx-step-n { background: var(--leaf); color: var(--ink); border-color: var(--gold-deep); }
+.sx-step-to { color: var(--mute); margin: 0 2px; }
+
+/* charter card: body | starred rule | seal */
+.sx-pass { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 18px auto; margin: 6px 12px 10px; border-radius: var(--ae-r-3); flex: none;
+  background: var(--vellum); border: 1px solid var(--line3); box-shadow: inset 0 0 0 3px var(--vellum), inset 0 0 0 4px var(--line2), var(--ae-shadow-1); }
+.sx-pass-route { padding: 14px 4px 14px 16px; min-width: 0; }
+.sx-pass-stub { padding: 14px 16px 14px 4px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; }
+.sx-pass-perf { position: relative; background: linear-gradient(var(--line2), var(--line2)) center 12px / 1px calc(100% - 24px) no-repeat; }
+.sx-pass-perf::before { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; background: var(--vellum) var(--star) center / 11px 11px no-repeat; }
+.sx-pass-k { font: 600 10.5px/1 var(--f-ui); letter-spacing: 0.02em; color: var(--dim); }
+.sx-pass-v { font: 600 14px/1.25 var(--f-ui); color: var(--text); margin-top: 4px; }
+.sx-pass-code { display: flex; gap: 4px; margin-top: 6px; }
+.sx-pass-code span { width: 30px; height: 40px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--panel); border: 1px solid var(--line3); color: var(--text); font: 600 22px/1 var(--f-num); box-shadow: var(--ae-inner); }
+.sx-pass-code i { width: 8px; }
+
+/* a row that is one whole thing, e.g. one key or one check */
+.sx-row { display: flex; align-items: center; gap: 10px; padding: 9px 14px; min-height: 44px; border-top: 1px solid var(--line); }
+.sx-row:first-of-type { border-top: 0; }
+.sx-group { margin: 0 12px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line2); box-shadow: var(--ae-shadow-1); overflow: hidden; flex: none; }
+.sx-name { font: 600 13px/1.25 var(--f-ui); color: var(--text); }
+.sx-desc { font-size: 11.5px; line-height: 1.4; color: var(--dim); margin-top: 2px; }
+.sx-note { margin: 10px 12px 0; display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.45; color: var(--text2); flex: none; }
+.sx-note .ico { flex: none; margin-top: 2px; color: var(--dim); }
+.sx-note.bad { padding: 8px 10px; border-radius: 8px; background: var(--neg-a); border: 1px solid var(--neg-b); color: var(--text); }
+.sx-note.bad .ico { color: var(--neg); }
+.sx-pad { height: 14px; flex: none; }
+
+/* entrances: opacity + a few px, once; never for reduced motion */
+.sx-in { animation: sx-in 220ms var(--ease) both; }
+@keyframes sx-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .sx-in { animation: none; }
+  .sx-go, .sx-fac, .sx-stop, .sx-step-n { transition: none; }
+  .sx-go:active, .sx-fac:active, .sx-stop:active { transform: none; }
+}

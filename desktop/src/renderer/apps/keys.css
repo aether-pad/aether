@@ -1,0 +1,11 @@
+/* Keys — scoped .ky- (shared pieces in systems.css) */
+.ky { background: var(--panel); }
+.ky-row { flex-direction: column; align-items: stretch; gap: 0; transition: background-color 160ms var(--ease); }
+.ky-row.editing { background: var(--raise); }
+.ky-row.confirm { background: var(--neg-a); }
+.ky-row .sx-gate { width: 34px; }
+.ky-form { margin-top: 9px; padding-left: 44px; gap: 6px; }
+.ky-form .input { height: 30px; border-radius: 7px; }
+.ky-ok { font: 700 11px/1 var(--f-ui); color: var(--pos); }
+.ky-ask { font: 600 12px/1 var(--f-ui); color: var(--neg); white-space: nowrap; }
+.ky-err { font-size: 11.5px; margin-top: 6px; padding-left: 44px; }

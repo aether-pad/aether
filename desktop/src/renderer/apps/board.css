@@ -1,0 +1,106 @@
+/* board.css: the manuscript pieces shared by the trading apps (board.tsx). Prefixes .fl .st- .gc .bh .bp .ab-
+ * Live figures are tabular numerals that gild underneath when they change; stages are small engraved words;
+ * the summary card is a vellum charter with a double frame. Gold leaf stays rare: the one primary action. */
+
+/* a live figure: tabular numerals, gilded underneath for a breath when it changes */
+.fl { display: inline-block; position: relative; flex: none; vertical-align: baseline; white-space: pre;
+  font: 600 12.5px/1.15 var(--f-num); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--text); }
+.fl::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 1px; background: var(--gold); opacity: 0; transform: scaleX(0.3); transform-origin: left; pointer-events: none; }
+.fl.lit::after { animation: gild 700ms var(--ease) both; }
+.fl.sm { font-size: 11px; font-weight: 500; }
+.fl.lg { font-size: 17px; }
+.fl.xl { font-size: 28px; letter-spacing: -0.025em; line-height: 1.05; }
+.fl.pos { color: var(--pos); }
+.fl.neg { color: var(--neg); }
+.fl.signal { color: var(--gold-ink); }
+.fl.dim { color: var(--dim); }
+.fl.sym { font: 600 12.5px/1.15 var(--f-ui); letter-spacing: 0.01em; }
+
+/* the stage of a coin or a position: a small engraved word with a coloured star-point */
+.st-w { display: inline-flex; align-items: center; gap: 5px; font: 600 11.5px/1.2 var(--f-ui); white-space: nowrap; color: var(--text2); }
+.st-w::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--silver-deep); flex: none; }
+.st-w.board::before { background: var(--you-fill); }
+.st-w.final { color: var(--gold-ink); }
+.st-w.final::before { background: var(--gold); box-shadow: 0 0 0 2px var(--agent-a); }
+.st-w.gone { color: var(--dim); }
+.st-w.gone::before { background: var(--pos-fill); }
+.st-w.late { color: var(--cau); }
+.st-w.late::before { background: var(--cau-fill); }
+.st-w.off, .st-w.neg { color: var(--neg); }
+.st-w.off::before, .st-w.neg::before { background: var(--neg-fill); }
+.st-w.pos { color: var(--pos); }
+.st-w.pos::before { background: var(--pos-fill); }
+.st-w.flip { animation: st-in 220ms var(--ease) both; }
+@keyframes st-in { from { opacity: 0.2; transform: translateY(2px); } }
+
+/* a small engraved code label (launch types, kinds). Chains use .glass, never this. */
+.gc { display: inline-grid; place-items: center; min-width: 26px; height: 18px; padding: 0 5px; border-radius: 4px; flex: none;
+  font: 600 10px/1 var(--f-num); letter-spacing: 0.04em; color: var(--text2); background: var(--panel); border: 1px solid var(--line3); }
+.gc.signal { background: var(--agent-a); border-color: var(--agent-b); color: var(--gold-ink); }
+.gc.dim { background: transparent; color: var(--dim); border-color: var(--line2); }
+.gc.you { background: var(--you-a); color: var(--you); border-color: var(--you-b); }
+
+/* a heading in the manuscript voice: Cinzel caps with a vermilion initial */
+.bh { display: flex; align-items: center; gap: 10px; padding: 10px 14px 8px; flex: none; min-width: 0; }
+.bh-t { font: 600 15px/1.1 var(--f-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); white-space: nowrap; }
+.bh-t::first-letter { color: var(--rubric); }
+.bh-n { font: 500 12px/1.3 var(--f-ui); color: var(--dim); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* the trading apps' buttons: .ab-sign is gold leaf (the one primary action), .ab-fac a quiet cloud button */
+.ab-sign, .ab-fac {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 32px; padding: 0 14px; border-radius: var(--ae-r-2);
+  font: 600 13px/1 var(--f-ui); cursor: pointer; white-space: nowrap; flex: none;
+  transition: transform var(--ae-dur-1) var(--ease), background-color var(--ae-dur-1) var(--ease), border-color var(--ae-dur-1) var(--ease), box-shadow var(--ae-dur-1) var(--ease);
+}
+.ab-sign { background: var(--leaf); color: var(--ink); border: 1px solid var(--gold-deep); box-shadow: var(--ae-inner), var(--ae-shadow-1); font-weight: 700; }
+.ab-sign:hover { box-shadow: var(--ae-inner), 0 2px 4px rgba(120, 90, 10, 0.18), 0 6px 14px -4px rgba(120, 90, 10, 0.32); }
+.ab-fac { background: var(--panel); color: var(--text); border: 1px solid var(--line3); box-shadow: var(--ae-inner), var(--ae-shadow-1); }
+.ab-fac:hover { background: var(--raise); border-color: var(--silver-deep); }
+.ab-sign:active, .ab-fac:active { transform: scale(0.97); }
+.ab-sign:disabled, .ab-fac:disabled { opacity: 0.42; pointer-events: none; box-shadow: none; }
+.ab-sign.sm, .ab-fac.sm { height: 26px; padding: 0 10px; font-size: 12px; border-radius: var(--r-sm); gap: 5px; }
+.ab-sign.lg { height: 44px; padding: 0 20px; font: 700 13.5px/1 var(--f-display); letter-spacing: 0.1em; text-transform: uppercase; border-radius: var(--ae-r-3); }
+.ab-sign.neg { background: var(--neg-fill); border-color: var(--neg); color: #fff; }
+.ab-sign.neg:hover { filter: brightness(1.06); }
+.ab-fac.neg { color: var(--neg); border-color: var(--neg-b); }
+.ab-fac.on { color: var(--you); border-color: var(--you-b); background: var(--you-a); }
+.ab-sign .ar, .ab-fac .ar { flex: none; }
+
+/* the charter card: vellum, a double engraved frame, the body left and its seal (what it comes to) right */
+.bp { display: flex; align-items: stretch; position: relative; min-width: 0; color: var(--text);
+  background: var(--vellum); border: 1px solid var(--line3); border-radius: var(--ae-r-3);
+  box-shadow: inset 0 0 0 3px var(--vellum), inset 0 0 0 4px var(--line2), var(--ae-shadow-1); }
+.bp.click { cursor: pointer; transition: transform var(--ae-dur-1) var(--ease), box-shadow var(--ae-dur-1) var(--ease); }
+.bp.click:hover { box-shadow: inset 0 0 0 3px var(--vellum), inset 0 0 0 4px var(--line3), var(--ae-shadow-2); }
+.bp.click:active { transform: scale(0.99); }
+.bp-route { flex: 1; min-width: 0; padding: 13px 16px; display: flex; flex-direction: column; gap: 9px; }
+.bp-stub { flex: none; width: 34%; max-width: 160px; min-width: 96px; padding: 13px 16px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.bp-perf { position: relative; width: 0; border-left: 1px solid var(--line2); margin: 12px 0; }
+.bp-perf::before { content: ""; position: absolute; left: -6px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; background: var(--vellum) var(--star) center / 11px 11px no-repeat; }
+.bp.pos .bp-stub { color: var(--pos); }
+.bp.neg .bp-stub { color: var(--neg); }
+.bp.signal { border-color: var(--gold-deep); box-shadow: inset 0 0 0 3px var(--vellum), inset 0 0 0 4px var(--ae-gold-edge), var(--ae-shadow-1); }
+.bp-f { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bp-k { font: 600 10.5px/1 var(--f-ui); color: var(--dim); }
+.bp-v { font: 600 14px/1.1 var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bp-row { display: flex; gap: 18px; flex-wrap: wrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl.lit::after, .st-w.flip { animation: none; }
+  .ab-sign, .ab-fac, .bp.click { transition: none; }
+}
+
+/* .ab-app: the look for the smaller trading apps (Wallets, Kolscan, X, Vault, Sim lab).
+   Cloud panels float on the mist with 8 px gutters, tables sit on cloud with engraved heads. */
+.ab-app { background: var(--bg); }
+.ab-app > .tiles, .ab-app .tiles { gap: 8px; padding: 10px 10px 0; background: transparent; border: 0; }
+.ab-app .tile { background: var(--panel); border: 1px solid var(--line2); border-radius: var(--r); padding: 10px 12px; box-shadow: var(--ae-shadow-1); }
+.ab-app .tile .v { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.ab-app > .split, .ab-app.split { gap: 8px; padding: 8px 10px 10px; }
+.ab-app .pane { background: var(--panel); border: 1px solid var(--line2); border-radius: var(--r); overflow: hidden; box-shadow: var(--ae-shadow-1); }
+.ab-app .pane + .pane { border-left: 1px solid var(--line2); }
+.ab-app .bar, .ab-app .bar.sub { background: transparent; border-bottom: 1px solid var(--line); }
+.ab-app .thead { height: 28px; background: var(--panel2); border-bottom: 3px double var(--line2); }
+.ab-app .thead > div { font-size: 11px; color: var(--dim); }
+.ab-app .trow { transition: background-color var(--ae-dur-1) var(--ease); }
+.ab-app .trow.sel { box-shadow: inset 2px 0 0 var(--you-fill); }

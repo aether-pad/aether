@@ -1,0 +1,196 @@
+/*
+ * Aether design tokens (final, 2026-11-29).
+ * The web app and the Mac app both read this file. Day is the default theme; night ("firmament")
+ * applies under [data-theme="dark"]. Names are stable: add tokens, never rename.
+ *
+ * The world: an illuminated manuscript painted on sky. Cloud-white vellum panels float on a sky
+ * ground; silver hairlines engrave them; gold leaf marks the one thing to do next; vermilion
+ * rubricates initials and means "down"; verdigris means "up"; stained-glass colour belongs to
+ * chains only.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* --- ground and surfaces --- */
+  --ae-sky-deep: #c4d8f3;      /* top of the sky gradient, behind clouds */
+  --ae-sky: #eaf2fb;           /* the page ground */
+  --ae-mist: #f7fafe;          /* raised ground: bars, wells, table heads */
+  --ae-cloud: #ffffff;         /* panels */
+  --ae-vellum: #fcfbf6;        /* long reading (docs), charters, receipts */
+  --ae-well: #eef3fa;          /* inputs, inset areas */
+  --ae-hover: #e6eef9;         /* row and control hover */
+  --ae-veil: rgba(234, 242, 251, 0.78); /* translucent bars over the sky */
+  --ae-scrim: rgba(27, 36, 51, 0.38);   /* behind dialogs */
+
+  /* --- ink --- */
+  --ae-ink: #1b2433;           /* text */
+  --ae-ink-2: #44526a;         /* secondary text (7.9:1 on cloud) */
+  --ae-ink-3: #5e6b80;         /* muted text, placeholders (5.3:1 on cloud, 4.7:1 on sky) */
+  --ae-ink-faint: #a9b4c4;     /* disabled, decorative only */
+
+  /* --- engraving (borders and rules) --- */
+  --ae-rule: rgba(27, 36, 51, 0.1);
+  --ae-rule-2: rgba(27, 36, 51, 0.16);
+  --ae-rule-3: rgba(27, 36, 51, 0.26);
+  --ae-silver: #c9d1dc;
+  --ae-silver-deep: #8e99a8;
+
+  /* --- gold leaf: the primary action, the active state, emphasis --- */
+  --ae-gold: #c9a227;
+  --ae-gold-bright: #e6c767;
+  --ae-gold-deep: #a8851a;
+  --ae-gold-ink: #7a5e0a;      /* gold as text on light grounds (6:1 on cloud) */
+  --ae-on-gold: #1b2433;       /* text on a gold surface */
+  --ae-gold-wash: rgba(201, 162, 39, 0.13);
+  --ae-gold-edge: rgba(201, 162, 39, 0.45);
+  --ae-leaf: linear-gradient(170deg, #f0d57c 0%, #d9b545 46%, #c9a227 100%); /* the gold-leaf surface */
+
+  /* --- accents --- */
+  --ae-azure: #4f7fd9;
+  --ae-azure-ink: #2f5fbf;     /* links (5.6:1 on cloud) */
+  --ae-azure-wash: rgba(79, 127, 217, 0.12);
+  --ae-vermilion: #c8553d;     /* rubrication; also "down" fills */
+  --ae-vermilion-ink: #ad3f29; /* "down" as text (5.6:1 on cloud) */
+  --ae-vermilion-wash: rgba(200, 85, 61, 0.12);
+  --ae-verdigris: #2e9e6b;     /* "up" fills */
+  --ae-verdigris-ink: #1c7a50; /* "up" as text (5.4:1 on cloud) */
+  --ae-verdigris-wash: rgba(46, 158, 107, 0.13);
+  --ae-amber-ink: #8a5a00;     /* warnings as text */
+  --ae-amber-wash: rgba(214, 150, 20, 0.16);
+  --ae-violet-ink: #5b49b8;
+  --ae-violet-wash: rgba(110, 90, 200, 0.12);
+
+  /* --- stained glass: one jewel colour per chain (badges only) --- */
+  --ae-glass-elysium: #6f5bd6;
+  --ae-glass-bsc: #d9a514;
+  --ae-glass-hyperevm: #1f9c84;
+  --ae-glass-sol: #8c4fd8;
+  --ae-glass-base: #2a62e0;
+  --ae-glass-eth: #5c6fbf;
+  --ae-glass-robinhood: #7aa51c;
+  --ae-glass-arbitrum: #2f7fd6;
+  --ae-glass-avalanche: #d24a43;
+  --ae-glass-arc: #23808f;
+  --ae-glass-monad: #7a4fd0;
+  --ae-glass-xlayer: #4a5568;
+  --ae-glass-stable: #2f9a63;
+  --ae-glass-megaeth: #a2566b;
+  --ae-glass-tron: #cf3d3d;
+  --ae-lead: #2a3346;          /* the leading between panes */
+
+  /* --- depth: soft, sky-tinted, always offset --- */
+  --ae-shadow-1: 0 1px 2px rgba(36, 64, 110, 0.07), 0 2px 6px rgba(36, 64, 110, 0.05);
+  --ae-shadow-2: 0 1px 2px rgba(36, 64, 110, 0.06), 0 10px 28px -8px rgba(36, 64, 110, 0.18);
+  --ae-shadow-3: 0 2px 6px rgba(36, 64, 110, 0.08), 0 28px 64px -16px rgba(36, 64, 110, 0.3);
+  --ae-inner: inset 0 1px 0 rgba(255, 255, 255, 0.9);  /* the lit top edge of a panel or button */
+  --ae-focus: 0 0 0 2px var(--ae-cloud), 0 0 0 4px var(--ae-azure);
+
+  /* --- atmosphere --- */
+  --ae-sky-gradient: linear-gradient(180deg, #c4d8f3 0%, #dce8f8 26%, #eaf2fb 58%, #f4f8fd 100%);
+  --ae-cloud-tint: #ffffff;    /* cloud bodies */
+  --ae-cloud-shade: #b9cdea;   /* cloud undersides */
+  --ae-star-opacity: 0;        /* stars show at night only */
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ae-sky-deep: #070c17;
+  --ae-sky: #0b1220;           /* firmament */
+  --ae-mist: #0f1727;
+  --ae-cloud: #131c30;         /* panels */
+  --ae-vellum: #141d31;
+  --ae-well: #0d1525;
+  --ae-hover: #1b2740;
+  --ae-veil: rgba(11, 18, 32, 0.8);
+  --ae-scrim: rgba(3, 6, 12, 0.62);
+
+  --ae-ink: #e8eef8;           /* starlight */
+  --ae-ink-2: #b4c0d4;
+  --ae-ink-3: #8795ad;         /* 5.6:1 on panels */
+  --ae-ink-faint: #4a566c;
+
+  --ae-rule: rgba(232, 238, 248, 0.09);
+  --ae-rule-2: rgba(232, 238, 248, 0.15);
+  --ae-rule-3: rgba(232, 238, 248, 0.26);
+  --ae-silver: #56627a;
+  --ae-silver-deep: #8e99a8;
+
+  --ae-gold: #d9b545;
+  --ae-gold-bright: #f0d57c;
+  --ae-gold-deep: #c9a227;
+  --ae-gold-ink: #e6c767;
+  --ae-on-gold: #1b2433;
+  --ae-gold-wash: rgba(230, 199, 103, 0.13);
+  --ae-gold-edge: rgba(230, 199, 103, 0.42);
+  --ae-leaf: linear-gradient(170deg, #f3dc8c 0%, #e0bf55 46%, #c9a227 100%);
+
+  --ae-azure: #6f9bea;
+  --ae-azure-ink: #9dbcf5;
+  --ae-azure-wash: rgba(111, 155, 234, 0.15);
+  --ae-vermilion: #e06a50;
+  --ae-vermilion-ink: #f08a72;
+  --ae-vermilion-wash: rgba(224, 106, 80, 0.15);
+  --ae-verdigris: #3bb680;
+  --ae-verdigris-ink: #5fd3a0;
+  --ae-verdigris-wash: rgba(59, 182, 128, 0.15);
+  --ae-amber-ink: #f0c060;
+  --ae-amber-wash: rgba(240, 192, 96, 0.14);
+  --ae-violet-ink: #b3a4f5;
+  --ae-violet-wash: rgba(150, 130, 240, 0.16);
+
+  --ae-lead: #05080f;
+
+  --ae-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --ae-shadow-2: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+  --ae-shadow-3: 0 2px 6px rgba(0, 0, 0, 0.4), 0 30px 70px -18px rgba(0, 0, 0, 0.75);
+  --ae-inner: inset 0 1px 0 rgba(232, 238, 248, 0.06);
+  --ae-focus: 0 0 0 2px var(--ae-cloud), 0 0 0 4px var(--ae-azure);
+
+  --ae-sky-gradient: linear-gradient(180deg, #070c17 0%, #0b1220 40%, #0f1930 100%);
+  --ae-cloud-tint: #24365c;
+  --ae-cloud-shade: #0d1628;
+  --ae-star-opacity: 1;
+}
+
+:root {
+  /* --- type (all open licence, self-hosted from fonts/) --- */
+  --ae-font-display: "Cinzel", "Trajan Pro", "Times New Roman", serif;       /* headings, wordmark, labels in caps */
+  --ae-font-serif: "EB Garamond", "Iowan Old Style", Georgia, serif;          /* docs and long copy */
+  --ae-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;  /* interface */
+  --ae-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; /* numbers, addresses, code */
+  --ae-font-initial: "UnifrakturMaguntia", "Cinzel", serif;                    /* drop capitals only */
+
+  --ae-text-xs: 11.5px;
+  --ae-text-sm: 13px;
+  --ae-text-md: 14.5px;   /* interface body */
+  --ae-text-lg: 17px;
+  --ae-text-read: 19px;   /* serif reading size (EB Garamond runs small) */
+  --ae-h4: 15px;
+  --ae-h3: 19px;
+  --ae-h2: 26px;
+  --ae-h1: clamp(30px, 4.2vw, 46px);
+  --ae-display: clamp(44px, 8vw, 92px);
+  --ae-track-caps: 0.12em;   /* Cinzel labels in caps */
+  --ae-track-display: 0.04em;
+
+  /* --- shape --- */
+  --ae-r-1: 4px;     /* chips, inputs inside rows */
+  --ae-r-2: 8px;     /* buttons, inputs */
+  --ae-r-3: 12px;    /* panels */
+  --ae-r-4: 18px;    /* dialogs, hero panels */
+  --ae-r-arch: 999px 999px var(--ae-r-1) var(--ae-r-1);  /* the lancet (pointed-window) top of a chain badge */
+
+  /* --- space (4 px base) --- */
+  --ae-s-1: 4px; --ae-s-2: 8px; --ae-s-3: 12px; --ae-s-4: 16px; --ae-s-5: 24px; --ae-s-6: 32px; --ae-s-7: 48px; --ae-s-8: 72px; --ae-s-9: 112px;
+
+  /* --- motion --- */
+  --ae-ease: cubic-bezier(0.16, 1, 0.3, 1);      /* exponential ease-out: everything that enters */
+  --ae-ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);  /* things that leave */
+  --ae-dur-1: 120ms;   /* hover, press */
+  --ae-dur-2: 220ms;   /* popovers, tabs */
+  --ae-dur-3: 480ms;   /* panels, page moments */
+  --ae-drift: 140s;    /* one cloud crossing; clouds stand still under prefers-reduced-motion */
+}
